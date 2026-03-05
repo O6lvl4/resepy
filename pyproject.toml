@@ -1,0 +1,13 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "resepy"
+version = "0.1.0"
+description = "resepy: lossless delimiter conversion for CSV, TSV, and any DSV"
+requires-python = ">=3.10"
+license = "MIT"
+
+[project.scripts]
+resepy = "resepy.cli:main"
