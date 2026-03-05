@@ -21,8 +21,8 @@ def main():
     )
     parser.add_argument("input", nargs="?", help="Input file (omit for stdin)")
     parser.add_argument("output", nargs="?", help="Output file (omit for stdout)")
-    parser.add_argument("--from", dest="from_delim", help="Input delimiter (csv, tsv, psv, or character)")
-    parser.add_argument("--to", dest="to_delim", help="Output delimiter (csv, tsv, psv, or character)")
+    parser.add_argument("-f", "--from", dest="from_delim", help="Input delimiter (csv, tsv, psv, or character)")
+    parser.add_argument("-t", "--to", dest="to_delim", help="Output delimiter (csv, tsv, psv, or character)")
     parser.add_argument("-o", dest="output_alt", help="Output file (alternative to positional)")
 
     args = parser.parse_args()
