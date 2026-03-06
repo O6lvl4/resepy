@@ -9,7 +9,7 @@ CSV, TSV, その他あらゆる区切り文字形式（DSV）の変換・結合�
 pip install git+ssh://git@github.com/O6lvl4/resepy.git
 
 # バージョン指定
-pip install git+ssh://git@github.com/O6lvl4/resepy.git@v0.0.1
+pip install git+ssh://git@github.com/O6lvl4/resepy.git@v0.1.0
 
 # ローカル開発
 pip install -e .
@@ -19,20 +19,20 @@ pip install -e .
 
 ### CLI
 
-#### convert
+#### convert（デフォルト）
 
 ```bash
 # 拡張子から自動判定
-resepy convert input.csv output.tsv
-resepy convert input.tsv output.csv
+resepy input.csv output.tsv
+resepy input.tsv output.csv
 
 # 明示的に指定
-resepy convert input.csv --to tsv
-cat data.csv | resepy convert --from csv --to tsv
+resepy input.csv --to tsv
+cat data.csv | resepy --from csv --to tsv
 
 # パイプ区切りなど任意のデリミタ
-resepy convert input.csv output.psv
-resepy convert input.csv --to '|'
+resepy input.csv output.psv
+resepy input.csv --to '|'
 ```
 
 #### compose

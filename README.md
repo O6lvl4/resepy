@@ -9,7 +9,7 @@ Convert and compose delimiter-separated files (CSV, TSV, and any DSV).
 pip install git+ssh://git@github.com/O6lvl4/resepy.git
 
 # Pin to a specific version
-pip install git+ssh://git@github.com/O6lvl4/resepy.git@v0.0.1
+pip install git+ssh://git@github.com/O6lvl4/resepy.git@v0.1.0
 
 # Local development
 pip install -e .
@@ -19,20 +19,20 @@ pip install -e .
 
 ### CLI
 
-#### convert
+#### convert (default)
 
 ```bash
 # Extension-based inference
-resepy convert input.csv output.tsv
-resepy convert input.tsv output.csv
+resepy input.csv output.tsv
+resepy input.tsv output.csv
 
 # Explicit delimiters
-resepy convert input.csv --to tsv
-cat data.csv | resepy convert --from csv --to tsv
+resepy input.csv --to tsv
+cat data.csv | resepy --from csv --to tsv
 
 # Any delimiter (e.g. pipe-separated)
-resepy convert input.csv output.psv
-resepy convert input.csv --to '|'
+resepy input.csv output.psv
+resepy input.csv --to '|'
 ```
 
 #### compose
