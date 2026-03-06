@@ -35,17 +35,17 @@ resepy input.csv output.psv
 resepy input.csv --to '|'
 ```
 
-#### compose
+#### cat
 
 ```bash
 # 複数ファイルを結合（ヘッダーは先頭ファイルのみ）
-resepy compose part1.csv part2.csv part3.csv -o merged.csv
+resepy cat part1.csv part2.csv part3.csv -o merged.csv
 
 # 標準出力へ
-resepy compose parts/*.tsv
+resepy cat parts/*.tsv
 
 # 全ファイルのヘッダーを残す
-resepy compose part1.csv part2.csv --keep-headers
+resepy cat part1.csv part2.csv --keep-headers
 ```
 
 ### Python モジュール

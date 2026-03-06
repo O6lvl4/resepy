@@ -53,8 +53,8 @@ def cmd_convert(argv: list[str]):
 
 def cmd_compose(argv: list[str]):
     parser = argparse.ArgumentParser(
-        prog="resepy compose",
-        description="Compose multiple DSV files into one",
+        prog="resepy cat",
+        description="Concatenate multiple DSV files into one",
     )
     parser.add_argument("inputs", nargs="+", help="Input files to compose")
     parser.add_argument("-o", "--output", help="Output file (omit for stdout)")
@@ -74,12 +74,12 @@ def cmd_compose(argv: list[str]):
 
 def main():
     if len(sys.argv) < 2:
-        print("usage: resepy [convert|compose] [options]\n\nDefault command is convert.", file=sys.stderr)
+        print("usage: resepy [convert|cat] [options]\n\nDefault command is convert.", file=sys.stderr)
         sys.exit(1)
 
     subcmd = sys.argv[1]
 
-    if subcmd == "compose":
+    if subcmd == "cat":
         cmd_compose(sys.argv[2:])
     elif subcmd == "convert":
         cmd_convert(sys.argv[2:])

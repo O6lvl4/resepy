@@ -35,17 +35,17 @@ resepy input.csv output.psv
 resepy input.csv --to '|'
 ```
 
-#### compose
+#### cat
 
 ```bash
 # Merge multiple files (headers from first file only)
-resepy compose part1.csv part2.csv part3.csv -o merged.csv
+resepy cat part1.csv part2.csv part3.csv -o merged.csv
 
 # Output to stdout
-resepy compose parts/*.tsv
+resepy cat parts/*.tsv
 
 # Keep all headers
-resepy compose part1.csv part2.csv --keep-headers
+resepy cat part1.csv part2.csv --keep-headers
 ```
 
 ### Python module
