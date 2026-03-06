@@ -5,6 +5,13 @@ Lossless delimiter conversion for CSV, TSV, and any DSV.
 ## Install
 
 ```bash
+# From GitHub
+pip install git+ssh://git@github.com/O6lvl4/resepy.git
+
+# Pin to a specific version
+pip install git+ssh://git@github.com/O6lvl4/resepy.git@v0.0.1
+
+# Local development
 pip install -e .
 ```
 

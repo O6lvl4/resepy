@@ -5,6 +5,13 @@ CSV, TSV, その他あらゆる区切り文字形式（DSV）を可逆的に変�
 ## インストール
 
 ```bash
+# GitHub からインストール
+pip install git+ssh://git@github.com/O6lvl4/resepy.git
+
+# バージョン指定
+pip install git+ssh://git@github.com/O6lvl4/resepy.git@v0.0.1
+
+# ローカル開発
 pip install -e .
 ```
 
