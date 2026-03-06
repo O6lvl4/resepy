@@ -57,6 +57,7 @@ write_dsv(rows, Path("output.csv"), delimiter=",")
 | `.csv`    | `,`       |
 | `.tsv`    | `\t`      |
 | `.psv`    | `\|`      |
+| `.ssv`    | `;`       |
 
 Custom delimiters can be specified via `--from` / `--to` flags or the `delimiter` parameter.
 

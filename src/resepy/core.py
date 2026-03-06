@@ -6,6 +6,7 @@ DELIMITER_MAP = {
     ".csv": ",",
     ".tsv": "\t",
     ".psv": "|",
+    ".ssv": ";",
 }
 
 

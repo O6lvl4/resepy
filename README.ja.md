@@ -57,6 +57,7 @@ write_dsv(rows, Path("output.csv"), delimiter=",")
 | `.csv` | `,`       |
 | `.tsv` | `\t`      |
 | `.psv` | `\|`      |
+| `.ssv` | `;`       |
 
 `--from` / `--to` フラグや `delimiter` パラメータで任意の区切り文字も指定可能。
 

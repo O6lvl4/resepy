@@ -65,3 +65,48 @@ def test_csv_with_comma_in_value():
     src.unlink()
     dst.unlink()
     dst2.unlink()
+
+
+def test_csv_to_ssv():
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".csv", delete=False, encoding="utf-8") as f:
+        f.write("name,age,city\nalice,30,tokyo\n")
+        src = Path(f.name)
+
+    dst = src.with_suffix(".ssv")
+    convert(src, dst)
+
+    rows = read_dsv(dst, ";")
+    assert rows == [["name", "age", "city"], ["alice", "30", "tokyo"]]
+
+    src.unlink()
+    dst.unlink()
+
+
+def test_ssv_to_csv():
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".ssv", delete=False, encoding="utf-8") as f:
+        f.write("name;age;city\nalice;30;tokyo\n")
+        src = Path(f.name)
+
+    dst = src.with_suffix(".csv")
+    convert(src, dst)
+
+    rows = read_dsv(dst, ",")
+    assert rows == [["name", "age", "city"], ["alice", "30", "tokyo"]]
+
+    src.unlink()
+    dst.unlink()
+
+
+def test_ssv_with_semicolon_in_value():
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".ssv", delete=False, encoding="utf-8") as f:
+        f.write('name;note\nalice;"hello; world"\n')
+        src = Path(f.name)
+
+    dst = src.with_suffix(".tsv")
+    convert(src, dst)
+
+    rows = read_dsv(dst, "\t")
+    assert rows == [["name", "note"], ["alice", "hello; world"]]
+
+    src.unlink()
+    dst.unlink()
