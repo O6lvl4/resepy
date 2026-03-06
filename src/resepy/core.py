@@ -52,3 +52,31 @@ def convert(
     to_delim = to_delimiter or guess_delimiter(dst)
     write_dsv(rows, dst, to_delim)
     return None
+
+
+def compose(
+    parts: list[Path],
+    dst: Path | None = None,
+    *,
+    delimiter: str | None = None,
+    skip_header_after_first: bool = True,
+) -> str | None:
+    if not parts:
+        raise ValueError("No input files provided.")
+
+    delim = delimiter or guess_delimiter(parts[0])
+    all_rows: list[list[str]] = []
+
+    for i, part in enumerate(parts):
+        rows = read_dsv(part, delim)
+        if i > 0 and skip_header_after_first and rows:
+            rows = rows[1:]
+        all_rows.extend(rows)
+
+    if dst is None:
+        out = io.StringIO()
+        write_dsv(all_rows, out, delim)
+        return out.getvalue()
+
+    write_dsv(all_rows, dst, delim)
+    return None

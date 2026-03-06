@@ -1,6 +1,6 @@
 # resepy
 
-CSV, TSV, その他あらゆる区切り文字形式（DSV）を可逆的に変換するツール。
+CSV, TSV, その他あらゆる区切り文字形式（DSV）の変換・結合ツール。
 
 ## インストール
 
@@ -19,31 +19,49 @@ pip install -e .
 
 ### CLI
 
+#### convert
+
 ```bash
 # 拡張子から自動判定
-resepy input.csv output.tsv
-resepy input.tsv output.csv
+resepy convert input.csv output.tsv
+resepy convert input.tsv output.csv
 
 # 明示的に指定
-resepy input.csv --to tsv
-cat data.csv | resepy --from csv --to tsv
+resepy convert input.csv --to tsv
+cat data.csv | resepy convert --from csv --to tsv
 
 # パイプ区切りなど任意のデリミタ
-resepy input.csv output.psv
-resepy input.csv --to '|'
+resepy convert input.csv output.psv
+resepy convert input.csv --to '|'
+```
+
+#### compose
+
+```bash
+# 複数ファイルを結合（ヘッダーは先頭ファイルのみ）
+resepy compose part1.csv part2.csv part3.csv -o merged.csv
+
+# 標準出力へ
+resepy compose parts/*.tsv
+
+# 全ファイルのヘッダーを残す
+resepy compose part1.csv part2.csv --keep-headers
 ```
 
 ### Python モジュール
 
 ```python
 from pathlib import Path
-from resepy import convert, read_dsv, write_dsv
+from resepy import compose, convert, read_dsv, write_dsv
 
-# ファイル → ファイル
+# 変換: ファイル → ファイル
 convert(Path("data.csv"), Path("data.tsv"))
 
-# ファイル → 文字列
+# 変換: ファイル → 文字列
 tsv_str = convert(Path("data.csv"), to_delimiter="\t")
+
+# 結合: 複数ファイルをマージ
+compose([Path("part1.csv"), Path("part2.csv")], Path("merged.csv"))
 
 # 低レベルAPI
 rows = read_dsv(Path("data.tsv"), delimiter="\t")

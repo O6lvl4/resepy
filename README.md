@@ -1,6 +1,6 @@
 # resepy
 
-Lossless delimiter conversion for CSV, TSV, and any DSV.
+Convert and compose delimiter-separated files (CSV, TSV, and any DSV).
 
 ## Install
 
@@ -19,31 +19,49 @@ pip install -e .
 
 ### CLI
 
+#### convert
+
 ```bash
 # Extension-based inference
-resepy input.csv output.tsv
-resepy input.tsv output.csv
+resepy convert input.csv output.tsv
+resepy convert input.tsv output.csv
 
 # Explicit delimiters
-resepy input.csv --to tsv
-cat data.csv | resepy --from csv --to tsv
+resepy convert input.csv --to tsv
+cat data.csv | resepy convert --from csv --to tsv
 
 # Any delimiter (e.g. pipe-separated)
-resepy input.csv output.psv
-resepy input.csv --to '|'
+resepy convert input.csv output.psv
+resepy convert input.csv --to '|'
+```
+
+#### compose
+
+```bash
+# Merge multiple files (headers from first file only)
+resepy compose part1.csv part2.csv part3.csv -o merged.csv
+
+# Output to stdout
+resepy compose parts/*.tsv
+
+# Keep all headers
+resepy compose part1.csv part2.csv --keep-headers
 ```
 
 ### Python module
 
 ```python
 from pathlib import Path
-from resepy import convert, read_dsv, write_dsv
+from resepy import compose, convert, read_dsv, write_dsv
 
-# File to file
+# Convert: file to file
 convert(Path("data.csv"), Path("data.tsv"))
 
-# File to string
+# Convert: file to string
 tsv_str = convert(Path("data.csv"), to_delimiter="\t")
+
+# Compose: merge multiple files
+compose([Path("part1.csv"), Path("part2.csv")], Path("merged.csv"))
 
 # Low-level API
 rows = read_dsv(Path("data.tsv"), delimiter="\t")

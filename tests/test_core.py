@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 
-from resepy import convert, read_dsv, write_dsv
+from resepy import compose, convert, read_dsv, write_dsv
 
 
 def test_csv_to_tsv():
@@ -110,3 +110,62 @@ def test_ssv_with_semicolon_in_value():
 
     src.unlink()
     dst.unlink()
+
+
+def test_compose_csv():
+    files = []
+    for content in [
+        "name,age\nalice,30\n",
+        "name,age\nbob,25\n",
+        "name,age\ncharlie,35\n",
+    ]:
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".csv", delete=False, encoding="utf-8")
+        f.write(content)
+        f.close()
+        files.append(Path(f.name))
+
+    dst = files[0].with_name("composed.csv")
+    compose(files, dst)
+
+    rows = read_dsv(dst, ",")
+    assert rows == [["name", "age"], ["alice", "30"], ["bob", "25"], ["charlie", "35"]]
+
+    for f in files:
+        f.unlink()
+    dst.unlink()
+
+
+def test_compose_tsv():
+    files = []
+    for content in [
+        "id\tvalue\n1\tfoo\n",
+        "id\tvalue\n2\tbar\n",
+    ]:
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".tsv", delete=False, encoding="utf-8")
+        f.write(content)
+        f.close()
+        files.append(Path(f.name))
+
+    result = compose(files, delimiter="\t")
+    assert result == "id\tvalue\r\n1\tfoo\r\n2\tbar\r\n"
+
+    for f in files:
+        f.unlink()
+
+
+def test_compose_keep_headers():
+    files = []
+    for content in [
+        "name,age\nalice,30\n",
+        "name,age\nbob,25\n",
+    ]:
+        f = tempfile.NamedTemporaryFile(mode="w", suffix=".csv", delete=False, encoding="utf-8")
+        f.write(content)
+        f.close()
+        files.append(Path(f.name))
+
+    result = compose(files, delimiter=",", skip_header_after_first=False)
+    assert result == "name,age\r\nalice,30\r\nname,age\r\nbob,25\r\n"
+
+    for f in files:
+        f.unlink()
